@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this colouring, please cite this repository, the paper R(12,12) ≥ 1661 by extending the Mathon–Shearer coloring (Hexagon preprint hexagon:2611.00248) and Tatarevic's paper."
+title: "R(12,12) ≥ 1667: a colouring of K_1666, a Lean proof and computer checks"
+authors:
+  - family-names: Ma
+    given-names: Yue
+    orcid: "https://orcid.org/0009-0000-7593-8958"
+version: 1.0.0
+date-released: "2026-12-29"
+license: MIT
+repository-code: "https://github.com/YueMa0/r1212-1667"
+abstract: "A red/blue colouring of the complete graph on 1666 vertices with no monochromatic K_12, so R(12,12) ≥ 1667. It consists of the complete Mathon–Shearer colouring M(797) and 70 new vertices. Proved in Lean 4 with Mathlib, and checked by a separate program."
+keywords:
+  - Ramsey numbers
+  - lower bounds
+  - Lean
+references:
+  - type: article
+    authors:
+      - family-names: Ma
+        given-names: Yue
+        orcid: "https://orcid.org/0009-0000-7593-8958"
+    title: "R(12,12) ≥ 1661 by extending the Mathon–Shearer coloring"
+    journal: "Hexagon preprint hexagon:2611.00248"
+    status: preprint
+    year: 2026
+    url: "https://hexagonmath.org/2611.00248"
+  - type: article
+    authors:
+      - family-names: Tatarevic
+        given-names: Milos
+    title: "A constructive two-parameter Ramsey increment"
+    year: 2026
+    url: "https://arxiv.org/abs/2608.06531"

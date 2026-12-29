@@ -1,0 +1,21 @@
+name: Check the colouring
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: SHA-256 of the colouring
+        run: cd graph && sha256sum --check SHA256SUMS
+      - name: No monochromatic K_12, given the property of M(797)
+        run: |
+          c++ -O2 -std=c++17 -o check_extension verify/check_extension.cpp
+          ./check_extension graph/r1212_1666.graph
+      - name: M(797) has no monochromatic K_11
+        run: python3 verify/check_m797.py

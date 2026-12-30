@@ -19,3 +19,5 @@ jobs:
           ./check_extension graph/r1212_1666.graph
       - name: M(797) has no monochromatic K_11
         run: python3 verify/check_m797.py
+      - name: The output of the exhaustive search is complete
+        run: python3 verify/check_bruteforce_output.py graph/r1212_1666.graph verify/results/r1212_1666.jsonl --t 12

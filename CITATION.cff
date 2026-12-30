@@ -9,7 +9,7 @@ version: 1.0.0
 date-released: "2026-12-29"
 license: MIT
 repository-code: "https://github.com/YueMa0/r1212-1667"
-abstract: "A red/blue colouring of the complete graph on 1666 vertices with no monochromatic K_12, so R(12,12) ≥ 1667. It consists of the complete Mathon–Shearer colouring M(797) and 70 new vertices. Proved in Lean 4 with Mathlib, and checked by a separate program."
+abstract: "A red/blue colouring of the complete graph on 1666 vertices with no monochromatic K_12, so R(12,12) ≥ 1667. It consists of the complete Mathon–Shearer colouring M(797) and 70 new vertices. Proved in Lean 4 with Mathlib, and checked by separate programs, including an exhaustive search of the whole graph."
 keywords:
   - Ramsey numbers
   - lower bounds

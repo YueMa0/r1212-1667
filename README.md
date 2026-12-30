@@ -18,6 +18,7 @@ To our knowledge this improves our earlier R(12,12) ≥ 1661 ([r1212-1661](https
 |---|---|---|---|
 | extension check | no monochromatic K₁₂, given that M(797) has no monochromatic K₁₁; the argument is at the top of the program | verify/check_extension.cpp | a second |
 | M(797) | M(797) has no monochromatic K₁₁ | verify/check_m797.py | a few seconds |
+| exhaustive search | no monochromatic K₁₂ in the whole graph, without using any structure of it | verify/bruteforce_kclique.c; the output of our run is in verify/results/ | about 15 CPU-hours |
 | Lean proof | R(12,12) ≥ 1667, including the property of M(797) | lean/ | see below |
 
 ```bash
@@ -28,7 +29,13 @@ python3 verify/check_m797.py
 
 Both programs should end with `CHECK: PASS`. The Python script needs Python 3.10 or later and nothing else.
 
-**Not done yet.** For the earlier colourings we also ran exhaustive searches of the whole graph that use no structure at all. For this colouring no such search has been completed so far. The program is included, unchanged from the earlier repositories; it needs about 17 CPU-hours:
+**The exhaustive search** uses the program of the earlier repositories, unchanged. Every monochromatic K₁₂ has a smallest vertex v, and its other 11 vertices come after v and have the same colour c to v. So for each vertex v and colour c, the program decides whether those later vertices contain a K₁₁ of colour c: 3332 tasks in all. Our run finished on 29 December 2026 on an Apple M4 Mac mini, and every task ended with "none". As a control, we recoloured a single pair so that a monochromatic K₁₂ appears, once in red and once in blue; the program found one both times. This checks the output of our run:
+
+```bash
+python3 verify/check_bruteforce_output.py graph/r1212_1666.graph verify/results/r1212_1666.jsonl --t 12
+```
+
+It should print `RESULT: no monochromatic K12` and `CHECK: PASS`. To repeat the search, start with a new output file, because the program skips the tasks that are already in it:
 
 ```bash
 cc -O3 -pthread -o bruteforce_kclique verify/bruteforce_kclique.c
@@ -67,7 +74,7 @@ The last command prints nothing if the two agree.
 
 ## How this work was done
 
-The work was done with AI systems: Claude (Anthropic), used through Claude Code, and OpenAI's Codex. The search that led from 1660 to 1666 vertices was made with Claude; this colouring, which keeps M(797) complete, and its Lean proof were made from there with Codex. Claude rebuilt the proof from its source files, wrote the checks in verify/check_extension.cpp and verify/check_m797.py, and prepared this repository. Yue Ma directed the project and decides what is published.
+The work was done with AI systems: Claude (Anthropic), used through Claude Code, and OpenAI's Codex. The search that led from 1660 to 1666 vertices was made with Claude; this colouring, which keeps M(797) complete, and its Lean proof were made from there with Codex. Claude rebuilt the proof from its source files, wrote the checks in verify/check_extension.cpp and verify/check_m797.py, ran the exhaustive search, and prepared this repository. Yue Ma directed the project and decides what is published.
 
 ## Credits
 

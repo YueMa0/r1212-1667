@@ -1,5 +1,7 @@
 # R(12,12) ≥ 1667
 
+> **Update:** a newer colouring gives R(12,12) ≥ 1668 ([r1212-1668](https://github.com/YueMa0/r1212-1668), 1 January 2027). It is also checked by programs and proved in Lean 4.
+
 This repository contains a red/blue colouring of the complete graph K₁₆₆₆ with no monochromatic K₁₂, so R(12,12) ≥ 1667. It continues [r1212-1642](https://github.com/YueMa0/r1212-1642), [r1212-1658](https://github.com/YueMa0/r1212-1658) and [r1212-1661](https://github.com/YueMa0/r1212-1661). This is a short record: it has the colouring, the checks and a Lean proof, but not yet a description of how the colouring was found.
 
 To our knowledge this improves our earlier R(12,12) ≥ 1661 ([r1212-1661](https://github.com/YueMa0/r1212-1661), [hexagon:2611.00248](https://hexagonmath.org/2611.00248)) and the best bound published by others, R(12,12) ≥ 1641 (M. Tatarevic, [arXiv:2608.06531](https://arxiv.org/abs/2608.06531)). On 29 December 2026 the table at [ramseygraphs.org](https://www.ramseygraphs.org/cell/12/12) listed 1641, with 1661 as a claimed value. The result has not been peer reviewed.
@@ -79,7 +81,7 @@ The work was done with AI systems: Claude (Anthropic), used through Claude Code,
 ## Credits
 
 - The (11,11)-colouring M(797) is due to Mathon (1987) and Shearer (1986).
-- **Milos Tatarevic**: the two-parameter increment ([arXiv:2608.06531](https://arxiv.org/abs/2608.06531)), and his Lean development, which provides the definition of `ramseyNumber` and the basic lemmas used here.
+- **Milos Tatarevic**: the two-parameter increment ([arXiv:2608.06531](https://arxiv.org/abs/2608.06531)), and its Lean development, which provides the definition of `ramseyNumber` and the basic lemmas used here.
 - **Author**: Yue Ma. For the role of AI, see above.
 
 ## How to cite
